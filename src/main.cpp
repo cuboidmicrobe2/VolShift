@@ -13,9 +13,15 @@ $on_mod(Loaded)
                               {
         if (!CCKeyboardDispatcher::get()->getAltKeyPressed()) return ListenerResult::Propagate;
 
+        // Calculate volume step
+        auto* keyboard = CCKeyboardDispatcher::get();
+        const int64_t step = keyboard->getShiftKeyPressed()
+            ? 1
+            : Mod::get()->getSettingValue<int64_t>("volume-step");
+
         // Calculate volume change
         float current_volume = FMODAudioEngine::sharedEngine()->getBackgroundMusicVolume();
-        float new_volume = std::clamp(current_volume + static_cast<float>(yoff / 100), 0.0f, 1.0f);
+        float new_volume = std::clamp(current_volume + static_cast<float>(yoff * step / 100), 0.0f, 1.0f);
 
         // Set new volume
         FMODAudioEngine::sharedEngine()->setBackgroundMusicVolume(new_volume);

@@ -13,5 +13,15 @@
 	"description": "Easily adjust your music volume by holding Alt and scrolling your mouse wheel. Quick, simple, and convenient volume control without opening the settings menu!",
 	"dependencies": {
 		"geode.node-ids": ">=v1.23.3"
+	},
+	"settings": {
+		"volume-step": {
+			"type": "int",
+			"name": "Volume Step",
+			"description": "How many percent the volume changes per scroll step.",
+			"default": 5,
+			"min": 1,
+			"max": 25
+		}
 	}
 }
