@@ -1,0 +1,17 @@
+{
+	"geode": "6.1.0",
+	"gd": {
+		"win": "2.2091",
+		"android": "2.2091",
+		"mac": "2.2091",
+		"ios": "2.2091"
+	},
+	"id": "cuboidmicrobe2.vol-shift",
+	"name": "VolShift",
+	"version": "v1.0.0",
+	"developer": "cuboidmicrobe2",
+	"description": "Easily adjust your music volume by holding Alt and scrolling your mouse wheel. Quick, simple, and convenient volume control without opening the settings menu!",
+	"dependencies": {
+		"geode.node-ids": ">=v1.23.3"
+	}
+}
