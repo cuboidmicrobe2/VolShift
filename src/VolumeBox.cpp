@@ -47,10 +47,10 @@ VolumeBox *VolumeBox::get()
     return instance;
 }
 
-void VolumeBox::show(float volume)
+void VolumeBox::show(char const *name, float volume)
 {
     int percent = static_cast<int>(std::round(volume * 100.0f));
-    m_label->setString(fmt::format("{}", percent).c_str());
+    m_label->setString(fmt::format("{}: {}", name, percent).c_str());
 
     m_slider->setValue(volume);
     m_slider->updateBar();

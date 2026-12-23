@@ -6,7 +6,7 @@ class VolumeBox : public cocos2d::CCNode
 {
 public:
     static VolumeBox *get();
-    void show(float volume);
+    void show(char const *name, float volume);
 
 private:
     bool init() override;
