@@ -6,31 +6,66 @@ using namespace geode::prelude;
 
 bool VolumeBox::init()
 {
-    if (!CCNode::init())
+    if (!CCNodeRGBA::init())
         return false;
-    auto *bg = CCScale9Sprite::create("square02b_small.png");
-    bg->setContentSize({110.0f, 45.0f});
-    bg->setColor({0, 0, 0});
-    bg->setOpacity(150);
-    this->addChild(bg);
+    m_bg = CCScale9Sprite::create("square02b_small.png");
+    m_bg->setContentSize({180.0f, 60.0f});
+    m_bg->setColor({0, 0, 0});
+    m_bg->setOpacity(150);
+    this->addChild(m_bg);
 
-    m_label = CCLabelBMFont::create("0", "bigFont.fnt");
-    m_label->setScale(0.6f);
-    m_label->setPosition(0.0f, 9.0f);
-    this->addChild(m_label);
+    m_music_slider = addRow("Music", 12.0f);
+    m_sfx_slider = addRow("SFX", -12.0f);
 
-    m_slider = Slider::create(nullptr, nullptr, 0.4f);
-    m_slider->setPosition({0.0f, -11.0f});
-    m_slider->m_touchLogic->setTouchEnabled(false);
-    this->addChild(m_slider);
+    m_music_percent = addPercent(m_music_slider);
+    m_sfx_percent = addPercent(m_sfx_slider);
 
     auto win_size = CCDirector::get()->getWinSize();
     constexpr float margin = 10.0f;
 
-    this->setPosition({win_size.width - bg->getContentWidth() / 2 - margin,
-                       bg->getContentHeight() / 2 + margin});
+    this->setPosition({win_size.width - m_bg->getContentWidth() / 2 - margin,
+                       m_bg->getContentHeight() / 2 + margin});
 
     return true;
+}
+
+Slider *VolumeBox::addRow(char const *name, float y)
+{
+    constexpr float stretch = 1.25f; // slider length
+    auto *slider = Slider::create(nullptr, nullptr, 0.4f);
+    slider->setPosition({28.0f, y});
+    slider->setAnchorPoint({0.0f, 0.0f});
+    slider->setScaleX(slider->getScaleX() * stretch);
+    slider->m_touchLogic->setTouchEnabled(false);
+    this->addChild(slider);
+
+    auto *thumb = slider->getThumb();
+    thumb->setScaleX(thumb->getScaleX() / stretch);
+    thumb->setMaxOffset(200.0f * stretch);
+
+    auto *label = CCLabelBMFont::create(name, "bigFont.fnt");
+    label->setScale(0.35f);
+    label->setAnchorPoint({0.0f, 0.5f});
+    label->setPosition({-82.0f, y});
+    this->addChild(label);
+
+    m_fade_parts.push_back(label);
+    m_fade_parts.push_back(slider->m_groove);
+    m_fade_parts.push_back(slider->m_sliderBar);
+    if (auto *knob = typeinfo_cast<CCSprite *>(thumb->getNormalImage()))
+        m_fade_parts.push_back(knob);
+
+    return slider;
+}
+
+cocos2d::CCLabelBMFont *VolumeBox::addPercent(Slider *slider)
+{
+    auto *label = CCLabelBMFont::create("0", "bigFont.fnt");
+    label->setScale(0.25f);
+    label->setPosition({slider->getPositionX(), slider->getPositionY() + 11.0f});
+    label->setOpacity(0);
+    this->addChild(label);
+    return label;
 }
 
 VolumeBox *VolumeBox::get()
@@ -47,18 +82,42 @@ VolumeBox *VolumeBox::get()
     return instance;
 }
 
-void VolumeBox::show(char const *name, float volume)
+void VolumeBox::show(bool is_sfx)
 {
-    int percent = static_cast<int>(std::round(volume * 100.0f));
-    m_label->setString(fmt::format("{}: {}", name, percent).c_str());
+    auto *audio = FMODAudioEngine::sharedEngine();
+    const float music = audio->getBackgroundMusicVolume();
+    const float sfx = audio->m_sfxVolume;
 
-    m_slider->setValue(volume);
-    m_slider->updateBar();
+    m_music_slider->setValue(music);
+    m_music_slider->updateBar();
+    m_sfx_slider->setValue(sfx);
+    m_sfx_slider->updateBar();
+
+    auto *label = is_sfx ? m_sfx_percent : m_music_percent;
+    const int percent = static_cast<int>(std::round((is_sfx ? sfx : music) * 100.0f));
+    label->setString(fmt::format("{}", percent).c_str());
+
+    label->stopAllActions();
+    label->setOpacity(255);
+    label->runAction(CCSequence::create(
+        CCDelayTime::create(0.3f),
+        CCFadeOut::create(0.7f),
+        nullptr));
 
     this->setVisible(true);
     this->stopAllActions();
+    this->setOpacity(255);
     this->runAction(CCSequence::create(
-        CCDelayTime::create(1.0f),
+        CCDelayTime::create(0.3f),
+        CCFadeOut::create(0.7f),
         CCHide::create(),
         nullptr));
+}
+
+void VolumeBox::setOpacity(GLubyte opacity)
+{
+    CCNodeRGBA::setOpacity(opacity);
+    m_bg->setOpacity(static_cast<GLubyte>(opacity * 150 / 255));
+    for (auto *part : m_fade_parts)
+        part->setOpacity(opacity);
 }

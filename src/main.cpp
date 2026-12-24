@@ -32,7 +32,7 @@ $on_mod(Loaded)
         else audio->setBackgroundMusicVolume(new_volume);
 
         // Visual representation
-        VolumeBox::get()->show(is_sfx ? "SFX" : "Music", new_volume);
+        VolumeBox::get()->show(is_sfx);
 
         // Slider changes with the scrolling
         auto* node = CCScene::get()->getChildByIDRecursive(is_sfx ? "sfx-slider" : "music-slider");
