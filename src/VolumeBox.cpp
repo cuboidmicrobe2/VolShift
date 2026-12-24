@@ -9,7 +9,7 @@ bool VolumeBox::init()
     if (!CCNodeRGBA::init())
         return false;
     m_bg = CCScale9Sprite::create("square02b_small.png");
-    m_bg->setContentSize({180.0f, 60.0f});
+    m_bg->setContentSize({180.0f, 66.0f});
     m_bg->setColor({0, 0, 0});
     m_bg->setOpacity(150);
     this->addChild(m_bg);
@@ -33,7 +33,7 @@ Slider *VolumeBox::addRow(char const *name, float y)
 {
     constexpr float stretch = 1.25f; // slider length
     auto *slider = Slider::create(nullptr, nullptr, 0.4f);
-    slider->setPosition({28.0f, y});
+    slider->setPosition({22.0f, y});
     slider->setAnchorPoint({0.0f, 0.0f});
     slider->setScaleX(slider->getScaleX() * stretch);
     slider->m_touchLogic->setTouchEnabled(false);
@@ -46,7 +46,7 @@ Slider *VolumeBox::addRow(char const *name, float y)
     auto *label = CCLabelBMFont::create(name, "bigFont.fnt");
     label->setScale(0.35f);
     label->setAnchorPoint({0.0f, 0.5f});
-    label->setPosition({-82.0f, y});
+    label->setPosition({-80.0f, y});
     this->addChild(label);
 
     m_fade_parts.push_back(label);
@@ -62,7 +62,7 @@ cocos2d::CCLabelBMFont *VolumeBox::addPercent(Slider *slider)
 {
     auto *label = CCLabelBMFont::create("0", "bigFont.fnt");
     label->setScale(0.25f);
-    label->setPosition({slider->getPositionX(), slider->getPositionY() + 11.0f});
+    label->setPosition({slider->getPositionX(), slider->getPositionY() + 12.0f});
     label->setOpacity(0);
     this->addChild(label);
     return label;
