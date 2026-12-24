@@ -10,7 +10,7 @@
 	"name": "VolShift",
 	"version": "v1.0.0",
 	"developer": "cuboidmicrobe2",
-	"description": "Easily adjust your music volume by holding Alt and scrolling your mouse wheel. Quick, simple, and convenient volume control without opening the settings menu!",
+	"description": "Alt + scroll to change music and SFX volume",
 	"dependencies": {
 		"geode.node-ids": ">=v1.23.3"
 	},
