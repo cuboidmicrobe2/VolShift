@@ -26,6 +26,8 @@ bool VolumeBox::init()
     this->setPosition({win_size.width - m_bg->getContentWidth() / 2 - margin,
                        m_bg->getContentHeight() / 2 + margin});
 
+    this->setID("volume-box"_spr);
+
     return true;
 }
 
