@@ -2,6 +2,8 @@
 
 #include <Geode/Geode.hpp>
 
+#include <vector>
+
 class VolumeBox : public cocos2d::CCNodeRGBA
 {
 public:

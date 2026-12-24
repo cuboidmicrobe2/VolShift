@@ -1,5 +1,7 @@
 #include "VolumeBox.hpp"
+
 #include <Geode/ui/OverlayManager.hpp>
+
 #include <cmath>
 
 using namespace geode::prelude;
