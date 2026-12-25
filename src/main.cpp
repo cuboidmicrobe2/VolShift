@@ -9,12 +9,12 @@ using namespace geode::prelude;
 
 $on_mod(Loaded)
 {
-    ScrollWheelEvent().listen([](double xoff, double yoff)
+    ScrollWheelEvent().listen([](double, double yoff)
                               {
-        if (!CCKeyboardDispatcher::get()->getAltKeyPressed()) return ListenerResult::Propagate;
+        auto *keyboard = CCKeyboardDispatcher::get();
+        if (!keyboard->getAltKeyPressed()) return ListenerResult::Propagate;
 
         // Calculate volume step
-        auto *keyboard = CCKeyboardDispatcher::get();
         const int64_t step = keyboard->getShiftKeyPressed()
             ? 1
             : Mod::get()->getSettingValue<int64_t>("volume-step");
@@ -24,7 +24,7 @@ $on_mod(Loaded)
         const bool is_sfx = keyboard->getControlKeyPressed();
 
         // Calculate volume change
-        const float current_volume = is_sfx ? audio->m_sfxVolume : audio->getBackgroundMusicVolume();
+        const float current_volume = is_sfx ? audio->getEffectsVolume() : audio->getBackgroundMusicVolume();
         const float new_volume = std::clamp(current_volume + static_cast<float>(yoff * step / 100), 0.0f, 1.0f);
 
         // Set new volume

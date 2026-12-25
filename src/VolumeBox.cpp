@@ -6,6 +6,8 @@
 
 using namespace geode::prelude;
 
+constexpr GLubyte bg_opacity = 150;
+
 bool VolumeBox::init()
 {
     if (!CCNodeRGBA::init())
@@ -13,7 +15,7 @@ bool VolumeBox::init()
     m_bg = CCScale9Sprite::create("square02b_small.png");
     m_bg->setContentSize({180.0f, 66.0f});
     m_bg->setColor({0, 0, 0});
-    m_bg->setOpacity(150);
+    m_bg->setOpacity(bg_opacity);
     this->addChild(m_bg);
 
     m_music_slider = addRow("Music", 12.0f);
@@ -90,7 +92,7 @@ void VolumeBox::show(bool is_sfx)
 {
     auto *audio = FMODAudioEngine::sharedEngine();
     const float music = audio->getBackgroundMusicVolume();
-    const float sfx = audio->m_sfxVolume;
+    const float sfx = audio->getEffectsVolume();
 
     m_music_slider->setValue(music);
     m_music_slider->updateBar();
@@ -121,7 +123,7 @@ void VolumeBox::show(bool is_sfx)
 void VolumeBox::setOpacity(GLubyte opacity)
 {
     CCNodeRGBA::setOpacity(opacity);
-    m_bg->setOpacity(static_cast<GLubyte>(opacity * 150 / 255));
+    m_bg->setOpacity(static_cast<GLubyte>(opacity * bg_opacity / 255));
     for (auto *part : m_fade_parts)
         part->setOpacity(opacity);
 }
