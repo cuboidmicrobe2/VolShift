@@ -8,6 +8,9 @@
 	"version": "v1.0.0",
 	"developer": "cuboidmicrobe2",
 	"description": "Alt + scroll to change music and SFX volume",
+	"links": {
+		"source": "https://github.com/cuboidmicrobe2/VolShift"
+	},
 	"tags": [
 		"universal",
 		"enhancement",
