@@ -14,13 +14,13 @@ $on_mod(Loaded)
         if (!CCKeyboardDispatcher::get()->getAltKeyPressed()) return ListenerResult::Propagate;
 
         // Calculate volume step
-        auto* keyboard = CCKeyboardDispatcher::get();
+        auto *keyboard = CCKeyboardDispatcher::get();
         const int64_t step = keyboard->getShiftKeyPressed()
             ? 1
             : Mod::get()->getSettingValue<int64_t>("volume-step");
 
         // Ctrl switches from music to sfx
-        auto* audio = FMODAudioEngine::sharedEngine();
+        auto *audio = FMODAudioEngine::sharedEngine();
         const bool is_sfx = keyboard->getControlKeyPressed();
 
         // Calculate volume change
@@ -35,8 +35,8 @@ $on_mod(Loaded)
         VolumeBox::get()->show(is_sfx);
 
         // Slider changes with the scrolling
-        auto* node = CCScene::get()->getChildByIDRecursive(is_sfx ? "sfx-slider" : "music-slider");
-        if(auto* slider = typeinfo_cast<Slider*>(node)) {
+        auto *node = CCScene::get()->getChildByIDRecursive(is_sfx ? "sfx-slider" : "music-slider");
+        if (auto *slider = typeinfo_cast<Slider *>(node)) {
             slider->setValue(new_volume);
             slider->updateBar();
         }
